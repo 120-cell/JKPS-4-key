@@ -7,6 +7,7 @@
 #include "../Headers/Menu.hpp"
 #include "../Headers/ConfigHelper.hpp"
 #include "../Headers/LinuxInput.hpp"
+#include "../Headers/LogButton.hpp"
 
 #include <SFML/Window/Event.hpp>
 #include <SFML/Graphics/Transformable.hpp>
@@ -482,11 +483,13 @@ bool Application::isMouseInRange(unsigned idx) const
 void Application::addButton(LogKey &logKey)
 {
     mButtons.emplace_back(std::make_unique<Button>(logKey, mTextures, mFonts));
+    LogButton::setNumKeys(mButtons.size());
 }
 
 void Application::removeButton()
 {
     mButtons.pop_back();
+    LogButton::setNumKeys(mButtons.size());
 }
 
 void Application::openWindow()
