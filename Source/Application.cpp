@@ -6,6 +6,7 @@
 #include "../Headers/DefaultFiles.hpp"
 #include "../Headers/Menu.hpp"
 #include "../Headers/ConfigHelper.hpp"
+#include "../Headers/LinuxInput.hpp"
 
 #include <SFML/Window/Event.hpp>
 #include <SFML/Graphics/Transformable.hpp>
@@ -45,6 +46,10 @@ Application::Application()
     mGraph = std::move(graph);
 
     mMenu.saveConfig(mButtons);
+
+#ifdef linux
+    LinuxInput::init();
+#endif
 }
 
 void Application::run()
@@ -107,6 +112,9 @@ void Application::processInput(UpdateType type)
 	if (type & UpdateType::Hooks)
 	{
 		// Take buttons realtime input
+#ifdef linux
+        LinuxInput::update();
+#endif
 		for (auto &button : mButtons)
 			button->processInput();
 	}
