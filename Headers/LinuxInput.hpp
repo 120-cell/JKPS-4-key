@@ -12,6 +12,7 @@ namespace LinuxInput
     bool isAvailable();
     bool isKeyPressed(int evdevCode);
     int keyToEvdevCode(sf::Keyboard::Key key);
+    int mouseButtonToEvdevCode(sf::Mouse::Button button);
 }
 
 #endif

@@ -29,6 +29,14 @@ bool LogKey::isPressed() const
         return sf::Keyboard::isKeyPressed(*keyboardKey);
     }
     else
+#ifdef linux
+        if (LinuxInput::isAvailable())
+        {
+            int code = LinuxInput::mouseButtonToEvdevCode(*mouseButton);
+            if (code != -1)
+                return LinuxInput::isKeyPressed(code);
+        }
+#endif
         return sf::Mouse::isButtonPressed(*mouseButton);
 }
 

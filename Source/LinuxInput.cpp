@@ -174,6 +174,20 @@ namespace LinuxInput
             default: return -1;
         }
     }
+
+    int mouseButtonToEvdevCode(sf::Mouse::Button button)
+    {
+        switch (button)
+        {
+            case sf::Mouse::Left:     return BTN_LEFT;
+            case sf::Mouse::Right:    return BTN_RIGHT;
+            case sf::Mouse::Middle:   return BTN_MIDDLE;
+            case sf::Mouse::XButton1: return BTN_SIDE;
+            case sf::Mouse::XButton2: return BTN_EXTRA;
+
+            default: return -1;
+        }
+    }
 }
 
 #endif
